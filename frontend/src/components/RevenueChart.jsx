@@ -1,22 +1,42 @@
 import {
+  ResponsiveContainer,
   BarChart,
   Bar,
   XAxis,
   YAxis,
   Tooltip,
-  ResponsiveContainer,
+  CartesianGrid,
 } from "recharts";
 
 function RevenueChart({ sales }) {
   return (
-    <ResponsiveContainer width="100%" height={400}>
-      <BarChart data={sales}>
-        <XAxis dataKey="company" />
-        <YAxis />
-        <Tooltip />
-        <Bar dataKey="revenue" />
-      </BarChart>
-    </ResponsiveContainer>
+    <div
+      style={{
+        width: "100%",
+        height: "450px",
+      }}
+    >
+      <ResponsiveContainer>
+        <BarChart data={sales}>
+          <CartesianGrid strokeDasharray="3 3" />
+
+          <XAxis
+            dataKey="company"
+            stroke="#ffffff"
+          />
+
+          <YAxis stroke="#ffffff" />
+
+          <Tooltip />
+
+          <Bar
+            dataKey="revenue"
+            fill="#38bdf8"
+            radius={[8, 8, 0, 0]}
+          />
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
   );
 }
 
